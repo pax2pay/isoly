@@ -1,8 +1,7 @@
 {
 	"files.exclude": {
 		".*": true,
-		"*.sh": true,
-		"*.json": true,
+		"package-lock.json": true,
 		"CODEOWNERS": true,
 		"dist": true,
 		"README.md": true,
@@ -15,17 +14,12 @@
 	},
 	"search.exclude": {
 		".*": false,
-		"*.sh": false,
-		"*.json": false,
 		"CODEOWNERS": false,
-		"dist": false,
 		"README.md": false,
 		"LICENSE": false,
 		"tsconfig.*": false,
-		"node_modules": false,
 		"*.code-workspace": false,
-		"*.config.ts": false,
-		"coverage": false
+		"*.config.ts": false
 	},
 	"files.insertFinalNewline": true,
 	"editor.tabSize": 2,
@@ -34,13 +28,11 @@
 	"editor.formatOnSave": true,
 	"editor.formatOnPaste": true,
 	"editor.codeActionsOnSave": {
-		"source.fixAll.eslint": "explicit",
-		"eslint.autoFixOnSave": "explicit"
+		"source.fixAll.eslint": "explicit"
 	},
 	"eslint.format.enable": true,
 	"eslint.lintTask.enable": true,
-	"javascript.format.enable": false,
-	"typescript.format.enable": false,
+	"js/ts.format.enabled": false,
 	"cSpell.words": [
 		"authly",
 		"cloudly",
@@ -63,5 +55,5 @@
 		"måndag",
 		"transcoders"
 	],
-	"typescript.tsdk": "node_modules/typescript/lib"
+	"js/ts.tsdk.path": "node_modules/typescript/lib"
 }
