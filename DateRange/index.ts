@@ -16,8 +16,8 @@ export namespace DateRange {
 		return !Date.is(end)
 			? create(start, Date.next(start, end))
 			: start <= end
-			? { start, end }
-			: { start: end, end: start }
+				? { start, end }
+				: { start: end, end: start }
 	}
 	export function toDates(value: DateRange, includeLast = true): Date[] {
 		const result: string[] = []
@@ -25,8 +25,9 @@ export namespace DateRange {
 			let current = value.start;
 			includeLast ? current <= value.end : current < value.end;
 			current = Date.next(current)
-		)
+		) {
 			result.push(current)
+		}
 		return result
 	}
 	export function getDays(value: DateRange): number {
@@ -34,7 +35,7 @@ export namespace DateRange {
 			value.start <= value.end
 				? Math.ceil(
 						(new globalThis.Date(value.end).getTime() - new globalThis.Date(value.start).getTime()) / (1000 * 3600 * 24)
-				  )
+					)
 				: -getDays({ start: value.end, end: value.start })
 
 		return result

@@ -14,6 +14,7 @@ describe("Address", () => {
 		zipCode: "BS1 6HU",
 		city: "Bristol",
 	}
+	// eslint-disable-next-line
 	const swedishAddress: isoly.Address.SE = {
 		countryCode: "SE",
 		street: "Kansliskrivargatan 19",
