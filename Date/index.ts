@@ -67,12 +67,15 @@ export namespace Date {
 			result = Date.create(r)
 		} else {
 			result = date
-			if (days.years)
+			if (days.years) {
 				result = nextYear(result, days.years)
-			if (days.months)
+			}
+			if (days.months) {
 				result = nextMonth(result, days.months)
-			if (days.days)
+			}
+			if (days.days) {
 				result = next(result, days.days)
+			}
 		}
 		return result
 	}
@@ -84,12 +87,15 @@ export namespace Date {
 			result = Date.create(r)
 		} else {
 			result = date
-			if (days.years)
+			if (days.years) {
 				result = previousYear(result, days.years)
-			if (days.months)
+			}
+			if (days.months) {
 				result = previousMonth(result, days.months)
-			if (days.days)
+			}
+			if (days.days) {
 				result = previous(result, days.days)
+			}
 		}
 		return result
 	}
@@ -185,8 +191,9 @@ export namespace Date {
 	}
 	export function nextBusinessDay(date: Date, bankingDays = 1, bankingHolidays: Date[] | Set<Date> = []): Date {
 		const holidaySet = new Set(bankingHolidays)
-		if (bankingDays <= 0 && isBusinessDay(date, holidaySet))
+		if (bankingDays <= 0 && isBusinessDay(date, holidaySet)) {
 			return date
+		}
 		const tomorrow = next(date)
 		const tomorrowIsBusinessDay = isBusinessDay(tomorrow, holidaySet)
 		return nextBusinessDay(tomorrow, tomorrowIsBusinessDay ? bankingDays - 1 : bankingDays, holidaySet)

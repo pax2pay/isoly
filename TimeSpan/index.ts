@@ -85,8 +85,9 @@ export namespace TimeSpan {
 		const remainder = +(value % 1).toFixed(9)
 		if (precision != "hours") {
 			result = { hours: hours, ...fromMinutes(remainder * 60, { precision, normalize: false }) }
-		} else
+		} else {
 			result = { hours: hours + Math.round(remainder) }
+		}
 		return options?.normalize == false ? result : normalize(result)
 	}
 	export function fromMinutes(
@@ -97,9 +98,9 @@ export namespace TimeSpan {
 		const precision = options?.precision ?? "milliseconds"
 		const minutes = Math.trunc(value)
 		const remainder = +(value % 1).toFixed(7)
-		if (precision != "minutes")
+		if (precision != "minutes") {
 			result = { minutes: minutes, ...fromSeconds(remainder * 60, { precision, normalize: false }) }
-		else {
+		} else {
 			const rounded = minutes + Math.round(remainder)
 			result = add(
 				{ minutes: rounded % 60 },
@@ -116,9 +117,9 @@ export namespace TimeSpan {
 		const precision = options?.precision ?? "milliseconds"
 		const seconds = Math.trunc(value)
 		const remainder = +(value % 1).toFixed(5)
-		if (precision != "seconds")
+		if (precision != "seconds") {
 			result = { ...(seconds && { seconds: seconds }), ...fromMilliseconds(remainder * 1000, { normalize: false }) }
-		else {
+		} else {
 			const rounded = seconds + Math.round(remainder)
 			result = add(
 				{ seconds: rounded % 60 },
@@ -180,8 +181,8 @@ function performRound(value: number, round?: Round): number {
 	return !round
 		? value
 		: round == "ceiling"
-		? Math.ceil(value)
-		: round == "floor"
-		? Math.floor(value)
-		: Math.round(value)
+			? Math.ceil(value)
+			: round == "floor"
+				? Math.floor(value)
+				: Math.round(value)
 }

@@ -171,5 +171,5 @@ describe("Currency", () => {
 	] as const)("fromMinor %f, %s == %f", (value, currency, expected) =>
 		expect(isoly.Currency.fromMinor(value, currency)).toEqual(expected)
 	)
-	it.each(isoly.Currency.values)("name(%s) == %s", currency => expect(isoly.Currency.name(currency)).toMatchSnapshot())
+	it.each(isoly.Currency.values)("name(%s)", currency => expect(isoly.Currency.name(currency)).toMatchSnapshot())
 })

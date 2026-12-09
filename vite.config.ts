@@ -1,5 +1,4 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from "vite"
+import { defineConfig } from "vitest/config"
 
 export default defineConfig({
 	test: {
@@ -9,7 +8,6 @@ export default defineConfig({
 		coverage: {
 			reporter: ["text", "json", "html"],
 			enabled: true,
-			all: true,
 			cleanOnRerun: true,
 			thresholds: {
 				statements: 99,
@@ -23,6 +21,7 @@ export default defineConfig({
 		testTimeout: 20000,
 		isolate: false,
 		exclude: ["node_modules", "dist"],
+		pool: "threads",
 		server: {
 			deps: {
 				inline: ["isly"],
