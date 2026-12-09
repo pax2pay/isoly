@@ -21,6 +21,7 @@ export default defineConfig({
 		testTimeout: 20000,
 		isolate: false,
 		exclude: ["node_modules", "dist"],
+		pool: "threads",
 		server: {
 			deps: {
 				inline: ["isly"],
