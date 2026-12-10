@@ -1,9 +1,11 @@
+import { Code } from "./Currency/Code"
+
 export { Address } from "./Address"
 export { CallingCode } from "./CallingCode"
 export { CountryCode } from "./CountryCode"
 export { Currency } from "./Currency"
 /** @deprecated Use Currency.Code. */
-export { Code as CurrencyCode } from "./Currency/Code"
+export import CurrencyCode = Code
 export { Date } from "./Date"
 export { DateRange } from "./DateRange"
 export { DateSpan } from "./DateSpan"
