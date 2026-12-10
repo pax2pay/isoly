@@ -14,7 +14,7 @@ export namespace Date {
 	export import Numeric = DateNumeric
 	export import Year = DateYear
 
-	export const type: z.ZodMiniType<Date> = z.custom<Date>(value => {
+	export const type: z.ZodMiniType<Date, Date> = z.custom<Date>(value => {
 		const splitted = typeof value == "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Date.split(value)
 		return (
 			splitted &&

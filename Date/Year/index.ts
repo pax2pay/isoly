@@ -6,7 +6,9 @@ export type Year = `${Digit}${Digit}${Digit}${Digit}`
 
 export namespace Year {
 	export import Numeric = YearNumeric
-	export const type: z.ZodMiniType<Year> = z.custom<Year>(value => typeof value == "string" && /^[0-9]{4}$/.test(value))
+	export const type: z.ZodMiniType<Year, Year> = z.custom<Year>(
+		value => typeof value == "string" && /^[0-9]{4}$/.test(value)
+	)
 	export const is = (value: unknown): value is Year => type.safeParse(value).success
 	export function create(value: Numeric): Year
 	export function create(value: number): Year | undefined

@@ -248,7 +248,7 @@ export namespace CallingCode {
 		"+260",
 		"+263",
 	] as const
-	export const type: z.ZodMiniType<CallingCode> = z.enum(values)
+	export const type: z.ZodMiniType<CallingCode, CallingCode> = z.enum(values)
 	export const is = (value: unknown): value is CallingCode => type.safeParse(value).success
 	export function from(country: CountryCode.Alpha2): CallingCode | undefined {
 		return alpha2toCallingCode[country]

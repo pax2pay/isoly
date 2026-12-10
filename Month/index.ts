@@ -4,7 +4,7 @@ import { Date } from "../Date/index.ts"
 export type Month = `${number}-${Date.Month}`
 
 export namespace Month {
-	export const type: z.ZodMiniType<Month> = z.custom<Month>(value => {
+	export const type: z.ZodMiniType<Month, Month> = z.custom<Month>(value => {
 		const match = typeof value == "string" && /^(\d{4})-(\d{2})$/.exec(value)
 		return !!match && Date.Year.is(match[1]) && Date.Month.is(match[2])
 	})

@@ -185,7 +185,7 @@ export namespace Code {
 		"997",
 		"999",
 	] as const
-	export const type: z.ZodMiniType<Code> = z.enum(values)
+	export const type: z.ZodMiniType<Code, Code> = z.enum(values)
 	export const is = (value: unknown): value is Code => type.safeParse(value).success
 	export function from(currency: Currency): Code {
 		return {

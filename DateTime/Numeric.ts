@@ -8,11 +8,11 @@ import { DateTime } from "./index.ts"
 export type Numeric = Date.Numeric & Time.Numeric & { zone?: TimeZone.Offset }
 
 export namespace Numeric {
-	export const type: z.ZodMiniType<Numeric> = z.union([
-		Date.Numeric.type,
-		Time.Numeric.type,
-		z.object({ zone: z.optional(TimeZone.Offset.type) }),
-	])
+	const withZone = z.object({ zone: z.optional(TimeZone.Offset.type) })
+	// a z.union would return the first member that matches, without the fields only the others declare
+	export const type: z.ZodMiniType<Numeric, Numeric> = z.custom<Numeric>(
+		value => Date.Numeric.is(value) || Time.Numeric.is(value) || withZone.safeParse(value).success
+	)
 	export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	export function parse(value: DateTime | string): Numeric {
 		const [date, splitted]: (string | undefined)[] = value.split("T", 2)

@@ -11,6 +11,6 @@ export namespace CountryCode {
 	export import Alpha3 = CountryCodeAlpha3
 	export import Name = CountryCodeName
 	export import Numeric = CountryCodeNumeric
-	export const type: z.ZodMiniType<CountryCode> = z.union([Alpha2.type, Alpha3.type, Numeric.type])
+	export const type: z.ZodMiniType<CountryCode, CountryCode> = z.union([Alpha2.type, Alpha3.type, Numeric.type])
 	export const is = (value: unknown): value is CountryCode => type.safeParse(value).success
 }

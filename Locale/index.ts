@@ -216,7 +216,7 @@ export namespace Locale {
 		"zh-TW",
 		"zu-ZA",
 	] as const
-	export const type: z.ZodMiniType<Locale> = z.enum(values)
+	export const type: z.ZodMiniType<Locale, Locale> = z.enum(values)
 	export const is = (value: unknown): value is Locale => type.safeParse(value).success
 
 	export function toLanguage(locale: Locale): Language | undefined {

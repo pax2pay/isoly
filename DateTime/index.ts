@@ -10,7 +10,7 @@ export type DateTime = string
 
 export namespace DateTime {
 	export import Numeric = DateTimeNumeric
-	export const type: z.ZodMiniType<DateTime> = z.custom<DateTime>(value => {
+	export const type: z.ZodMiniType<DateTime, DateTime> = z.custom<DateTime>(value => {
 		if (typeof value != "string") {
 			return false
 		}
