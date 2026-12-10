@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as z from "zod/mini"
 import { CountryCode } from "../CountryCode/index.ts"
 import { Language } from "../Language/index.ts"
 export type Locale = (typeof Locale.values)[number]
@@ -216,9 +216,8 @@ export namespace Locale {
 		"zh-TW",
 		"zu-ZA",
 	] as const
-	export const type = isly.named("isoly.Locale", isly.string<Locale>(values))
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: z.ZodMiniType<Locale> = z.enum(values)
+	export const is = (value: unknown): value is Locale => type.safeParse(value).success
 
 	export function toLanguage(locale: Locale): Language | undefined {
 		const result = locale.split("-").shift()

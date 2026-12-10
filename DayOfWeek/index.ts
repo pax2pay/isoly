@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as z from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { Numeric as DayOfWeekNumeric } from "./Numeric.ts"
 
@@ -7,9 +7,8 @@ export type DayOfWeek = (typeof DayOfWeek.values)[number]
 export namespace DayOfWeek {
 	export import Numeric = DayOfWeekNumeric
 	export const values = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const
-	export const type = isly.named<DayOfWeek>("isoly.DayOfWeek", isly.string(values))
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: z.ZodMiniType<DayOfWeek> = z.enum(values)
+	export const is = (value: unknown): value is DayOfWeek => type.safeParse(value).success
 
 	export function from(value: Numeric | Date): DayOfWeek {
 		return Numeric.is(value) ? values[value - 1] : from(Numeric.from(value))

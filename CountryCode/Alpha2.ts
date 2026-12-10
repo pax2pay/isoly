@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as z from "zod/mini"
 import { Alpha3 } from "./Alpha3.ts"
 import { Numeric } from "./Numeric.ts"
 
@@ -257,9 +257,8 @@ export namespace Alpha2 {
 		"ZM",
 		"ZW",
 	] as const
-	export const type = isly.named("isoly.CountryCode.Alpha2", isly.string<Alpha2>(values))
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: z.ZodMiniType<Alpha2> = z.enum(values)
+	export const is = (value: unknown): value is Alpha2 => type.safeParse(value).success
 	export function from(country: Numeric | Alpha3): Alpha2
 	export function from(country: Numeric | number | Alpha3 | string): Alpha2 | undefined
 	export function from(country: Numeric | number | Alpha3 | string): Alpha2 | undefined {

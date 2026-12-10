@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as z from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { DayOfWeek } from "../DayOfWeek/index.ts"
 import { Number } from "./Number/index.ts"
@@ -9,12 +9,8 @@ export interface Parts {
 }
 
 export namespace Parts {
-	export const type: ReturnType<typeof isly.object<Parts>> = isly.object<Parts>(
-		{ year: isly.number(), week: Number.Numeric.type },
-		"isoly.Week.Parts"
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type = z.object({ year: z.number(), week: Number.Numeric.type })
+	export const is = (value: unknown): value is Parts => type.safeParse(value).success
 
 	export function from(date: Date): Parts {
 		const parsed = new globalThis.Date(date)

@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as z from "zod/mini"
 
 export interface DateSpan {
 	years?: number
@@ -7,11 +7,10 @@ export interface DateSpan {
 }
 
 export namespace DateSpan {
-	export const type: ReturnType<typeof isly.object<DateSpan>> = isly.object<DateSpan>({
-		years: isly.number().optional(),
-		months: isly.number().optional(),
-		days: isly.number().optional(),
+	export const type = z.object({
+		years: z.optional(z.number()),
+		months: z.optional(z.number()),
+		days: z.optional(z.number()),
 	})
-	export const is = type.is
-	export const flaw = type.flaw
+	export const is = (value: unknown): value is DateSpan => type.safeParse(value).success
 }
