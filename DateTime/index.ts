@@ -11,14 +11,12 @@ export type DateTime = string
 export namespace DateTime {
 	export import Numeric = DateTimeNumeric
 	export const type: z.ZodMiniType<DateTime, DateTime> = z.custom<DateTime>(value => {
-		if (typeof value != "string") {
-			return false
-		}
-		const { date, time, timeZoneOffset } = DateTime.split(value)
+		const splitted = typeof value == "string" && DateTime.split(value)
 		return (
-			Date.is(date) &&
-			(time === undefined || Time.is(time)) &&
-			(timeZoneOffset === undefined || TimeZone.Offset.is(timeZoneOffset))
+			splitted &&
+			Date.is(splitted.date) &&
+			(splitted.time == undefined || Time.is(splitted.time)) &&
+			(splitted.timeZoneOffset == undefined || TimeZone.Offset.is(splitted.timeZoneOffset))
 		)
 	})
 	export const is = (value: unknown): value is DateTime => type.safeParse(value).success

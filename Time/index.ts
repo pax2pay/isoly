@@ -22,9 +22,9 @@ export namespace Time {
 		return (
 			splitted &&
 			Time.Hour.is(splitted[0]) &&
-			(splitted[1] === undefined || Time.Minute.is(splitted[1])) &&
-			(splitted[2] === undefined || Time.Second.is(splitted[2])) &&
-			(splitted[3] === undefined || Time.Millisecond.is(splitted[3])) &&
+			(splitted[1] == undefined || Time.Minute.is(splitted[1])) &&
+			(splitted[2] == undefined || Time.Second.is(splitted[2])) &&
+			(splitted[3] == undefined || Time.Millisecond.is(splitted[3])) &&
 			(splitted[2] != "60" || (splitted[0] == "23" && splitted[1] == "59")) // only allow leap second at 23:59
 		)
 	})
