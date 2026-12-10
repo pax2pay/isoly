@@ -1,6 +1,6 @@
 import { isly } from "isly"
-import type { Time } from "./index"
-import { Precision } from "./Precision"
+import type { Time } from "./index.ts"
+import { Precision } from "./Precision.ts"
 
 export type Numeric = Partial<Record<Precision, number>>
 

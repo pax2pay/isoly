@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import type { Currency } from "."
+import type { Currency } from "./index.ts"
 
 export type Code = string
 

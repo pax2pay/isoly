@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import { Code as CurrencyCode } from "./Code"
+import { Code as CurrencyCode } from "./Code.ts"
 
 export type Currency = (typeof Currency.values)[number]
 

@@ -1,10 +1,10 @@
 import { isly } from "isly"
-import { Hour as TimeHour } from "./Hour"
-import { Millisecond as TimeMillisecond } from "./Millisecond"
-import { Minute as TimeMinute } from "./Minute"
-import { Numeric as TimeNumeric } from "./Numeric"
-import { Precision as TimePrecision } from "./Precision"
-import { Second as TimeSecond } from "./Second"
+import { Hour as TimeHour } from "./Hour.ts"
+import { Millisecond as TimeMillisecond } from "./Millisecond.ts"
+import { Minute as TimeMinute } from "./Minute.ts"
+import { Numeric as TimeNumeric } from "./Numeric.ts"
+import { Precision as TimePrecision } from "./Precision.ts"
+import { Second as TimeSecond } from "./Second.ts"
 
 export type Time = string
 

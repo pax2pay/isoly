@@ -1,6 +1,6 @@
 import { isly } from "isly"
-import { Date } from "../Date"
-import { Numeric as DayOfWeekNumeric } from "./Numeric"
+import { Date } from "../Date/index.ts"
+import { Numeric as DayOfWeekNumeric } from "./Numeric.ts"
 
 export type DayOfWeek = (typeof DayOfWeek.values)[number]
 

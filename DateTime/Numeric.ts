@@ -1,9 +1,9 @@
 import { isly } from "isly"
-import { Date } from "../Date"
-import { Time } from "../Time"
-import { Precision } from "../Time/Precision"
-import { TimeZone } from "../TimeZone"
-import { DateTime } from "./index"
+import { Date } from "../Date/index.ts"
+import { Time } from "../Time/index.ts"
+import { Precision } from "../Time/Precision.ts"
+import { TimeZone } from "../TimeZone/index.ts"
+import { DateTime } from "./index.ts"
 
 export type Numeric = Date.Numeric & Time.Numeric & { zone?: TimeZone.Offset }
 

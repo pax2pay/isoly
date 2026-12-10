@@ -1,7 +1,7 @@
 import { isly } from "isly"
-import { Alpha2 as CountryCodeAlpha2 } from "./Alpha2"
-import { Alpha3 as CountryCodeAlpha3 } from "./Alpha3"
-import { Numeric as CountryCodeNumeric } from "./Numeric"
+import { Alpha2 as CountryCodeAlpha2 } from "./Alpha2.ts"
+import { Alpha3 as CountryCodeAlpha3 } from "./Alpha3.ts"
+import { Numeric as CountryCodeNumeric } from "./Numeric.ts"
 
 export type CountryCode = CountryCode.Alpha2 | CountryCode.Alpha3 | CountryCode.Numeric
 

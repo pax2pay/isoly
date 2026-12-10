@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import { Numeric as YearNumeric } from "./Numeric"
+import { Numeric as YearNumeric } from "./Numeric.ts"
 
 type Digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
 export type Year = `${Digit}${Digit}${Digit}${Digit}`

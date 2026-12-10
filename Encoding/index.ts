@@ -1,7 +1,7 @@
 import { isly } from "isly"
-import { Iso88591 } from "./Iso88591"
-import { Transcoder } from "./Transcoder"
-import { Utf8 } from "./Utf8"
+import { Iso88591 } from "./Iso88591.ts"
+import { Transcoder } from "./Transcoder.ts"
+import { Utf8 } from "./Utf8.ts"
 
 export type Encoding = (typeof Encoding.values)[number]
 export namespace Encoding {

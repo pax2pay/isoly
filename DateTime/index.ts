@@ -1,10 +1,10 @@
 import { isly } from "isly"
-import { Date } from "../Date"
-import { Locale } from "../Locale"
-import { Time } from "../Time"
-import { TimeSpan } from "../TimeSpan"
-import { TimeZone } from "../TimeZone"
-import { Numeric as DateTimeNumeric } from "./Numeric"
+import { Date } from "../Date/index.ts"
+import { Locale } from "../Locale/index.ts"
+import { Time } from "../Time/index.ts"
+import { TimeSpan } from "../TimeSpan/index.ts"
+import { TimeZone } from "../TimeZone/index.ts"
+import { Numeric as DateTimeNumeric } from "./Numeric.ts"
 
 export type DateTime = string
 

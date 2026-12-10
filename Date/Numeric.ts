@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import type { Date } from "./index"
+import type { Date } from "./index.ts"
 
 export interface Numeric {
 	years?: number

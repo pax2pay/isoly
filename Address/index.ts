@@ -1,7 +1,7 @@
 import { isly } from "isly"
-import { GB as AddressGB } from "./GB"
-import { Generic as AddressGeneric } from "./Generic"
-import { SE as AddressSE } from "./SE"
+import { GB as AddressGB } from "./GB.ts"
+import { Generic as AddressGeneric } from "./Generic.ts"
+import { SE as AddressSE } from "./SE.ts"
 
 export type Address = AddressGeneric | AddressGB | AddressSE
 

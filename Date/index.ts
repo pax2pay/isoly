@@ -1,10 +1,10 @@
 import { isly } from "isly"
-import { DateSpan } from "../DateSpan"
-import { Locale } from "../Locale"
-import { Day as DateDay } from "./Day"
-import { Month as DateMonth } from "./Month"
-import { Numeric as DateNumeric } from "./Numeric"
-import { Year as DateYear } from "./Year"
+import { DateSpan } from "../DateSpan/index.ts"
+import { Locale } from "../Locale/index.ts"
+import { Day as DateDay } from "./Day/index.ts"
+import { Month as DateMonth } from "./Month/index.ts"
+import { Numeric as DateNumeric } from "./Numeric.ts"
+import { Year as DateYear } from "./Year/index.ts"
 
 export type Date = string
 

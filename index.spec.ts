@@ -1,4 +1,4 @@
-import * as isoly from "./index"
+import * as isoly from "./index.ts"
 
 describe("isoly root", () => {
 	it("exports every module, CurrencyCode and the deprecated isoly namespace", () =>

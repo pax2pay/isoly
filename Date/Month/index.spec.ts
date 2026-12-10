@@ -1,4 +1,4 @@
-import * as isoly from "../../index"
+import * as isoly from "../../index.ts"
 
 describe("isoly.Date.Month", () => {
 	it.each([
