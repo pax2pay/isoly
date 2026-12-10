@@ -1,4 +1,4 @@
-import { isoly } from "../../index.ts"
+import * as isoly from "../../index.ts"
 
 describe("isoly.Date.Day", () => {
 	it.each(isoly.Date.Day.values)("is(%s) == true", day => expect(isoly.Date.Day.is(day)).toBe(true))

@@ -1,4 +1,4 @@
-import { isoly } from "../../index.ts"
+import * as isoly from "../../index.ts"
 
 describe("isoly.Date.Year", () => {
 	it.each(["2023", "0000", "9999"])("is('%s') == true", input => expect(isoly.Date.Year.is(input)).toBe(true))

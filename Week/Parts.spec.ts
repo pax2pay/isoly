@@ -1,4 +1,4 @@
-import { isoly } from "../index.ts"
+import * as isoly from "../index.ts"
 
 describe("isoly.Week.Parts", () => {
 	it.each([
