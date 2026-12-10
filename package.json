@@ -14,20 +14,20 @@
 	},
 	"homepage": "https://github.com/pax2pay/isoly",
 	"type": "module",
-	"module": "./dist/mjs/index.js",
-	"types": "./dist/types/index.d.ts",
+	"sideEffects": false,
+	"types": "./dist/index.d.ts",
 	"exports": {
 		".": {
-			"import": {
-				"default": "./dist/mjs/index.js",
-				"types": "./dist/types/index.d.ts"
-			},
-			"require": {
-				"default": "./dist/cjs/index.js",
-				"types": "./dist/types/index.d.ts"
-			}
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
 		}
 	},
+	"files": [
+		"dist",
+		"**/*.ts",
+		"!**/*.spec.ts",
+		"!*.config.ts"
+	],
 	"git": {
 		"tagName": "v${version}"
 	},
