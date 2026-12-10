@@ -8,7 +8,10 @@ export interface TimeRange {
 }
 
 export namespace TimeRange {
-	export const type = isly.object<TimeRange>({ start: DateTime.type, end: DateTime.type })
+	export const type: ReturnType<typeof isly.object<TimeRange>> = isly.object<TimeRange>({
+		start: DateTime.type,
+		end: DateTime.type,
+	})
 	export const is = type.is
 	export const flaw = type.flaw
 	export function create(start: DateTime, end: DateTime): TimeRange

@@ -8,7 +8,7 @@ export type SE = {
 }
 
 export namespace SE {
-	export const type = isly.object<SE>(
+	export const type: ReturnType<typeof isly.object<SE>> = isly.object<SE>(
 		{
 			countryCode: isly.string<"SE">("SE"),
 			street: isly.string(),
