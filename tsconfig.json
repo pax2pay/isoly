@@ -12,21 +12,16 @@
 		"declarationMap": true,
 		"sourceMap": true,
 		/* base options */
-		"esModuleInterop": true,
 		"skipLibCheck": true,
 		"target": "ES2022",
-		"allowJs": true,
-		"resolveJsonModule": true,
 		"rewriteRelativeImportExtensions": true,
 		/* strictness */
 		"strict": true,
 		"noImplicitOverride": true,
 		// "noUncheckedIndexedAccess": true,
 		/* other */
-		"allowSyntheticDefaultImports": true,
 		// keep JSDoc such as @deprecated in the published declarations
 		"removeComments": false,
-		"preserveConstEnums": true,
 		"forceConsistentCasingInFileNames": true,
 		"types": [
 			"vitest/globals"
@@ -37,8 +32,5 @@
 	],
 	"files": [
 		"index.ts"
-	],
-	"typeAcquisition": {
-		"enable": true
-	}
+	]
 }
