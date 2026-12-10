@@ -1,8 +1,8 @@
 import { isly } from "isly"
-import { Date } from "../Date"
-import { DayOfWeek } from "../DayOfWeek"
-import { Number as WeekNumber } from "./Number"
-import { Parts as WeekParts } from "./Parts"
+import { Date } from "../Date/index.ts"
+import { DayOfWeek } from "../DayOfWeek/index.ts"
+import { Number as WeekNumber } from "./Number/index.ts"
+import { Parts as WeekParts } from "./Parts.ts"
 
 export type Week = `${number}-W${Week.Number}`
 

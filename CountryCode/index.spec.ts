@@ -1,4 +1,4 @@
-import { isoly } from "../index"
+import * as isoly from "../index.ts"
 
 describe("CountryCode", () => {
 	it("Alpha2 from Alpha3", () => expect(isoly.CountryCode.Alpha2.from("SWE")).toEqual("SE"))

@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import type { Date } from "./index"
+import type { Date } from "./index.ts"
 
 export interface Numeric {
 	years?: number
@@ -8,7 +8,7 @@ export interface Numeric {
 }
 
 export namespace Numeric {
-	export const type = isly.object<Numeric>(
+	export const type: ReturnType<typeof isly.object<Numeric>> = isly.object<Numeric>(
 		{ years: isly.number().optional(), months: isly.number().optional(), days: isly.number().optional() },
 		"isoly.Date.Numeric"
 	)

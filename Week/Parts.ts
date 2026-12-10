@@ -1,7 +1,7 @@
 import { isly } from "isly"
-import { Date } from "../Date"
-import { DayOfWeek } from "../DayOfWeek"
-import { Number } from "./Number"
+import { Date } from "../Date/index.ts"
+import { DayOfWeek } from "../DayOfWeek/index.ts"
+import { Number } from "./Number/index.ts"
 
 export interface Parts {
 	year: number
@@ -9,7 +9,10 @@ export interface Parts {
 }
 
 export namespace Parts {
-	export const type = isly.object<Parts>({ year: isly.number(), week: Number.Numeric.type }, "isoly.Week.Parts")
+	export const type: ReturnType<typeof isly.object<Parts>> = isly.object<Parts>(
+		{ year: isly.number(), week: Number.Numeric.type },
+		"isoly.Week.Parts"
+	)
 	export const is = type.is
 	export const flaw = type.flaw
 

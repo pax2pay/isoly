@@ -5,11 +5,13 @@
 		"lib": [
 			"ES2023",
 		],
-		"moduleResolution": "node10",
-		"module": "ESNext",
-		// where mjs is omitted. point package.json `exports` (import) / `module` field to these
-		"outDir": "dist/mjs",
+		// interim: use "nodenext" once isly is replaced, under "nodenext" isly's types silently become `any`
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		// javascript, declarations and declaration maps side by side. point package.json `exports` / `types` here
+		"outDir": "dist",
 		"declaration": true,
+		"declarationMap": true,
 		"sourceMap": true,
 		/* base options */
 		"esModuleInterop": true,
@@ -17,22 +19,17 @@
 		"target": "ES2022",
 		"allowJs": true,
 		"resolveJsonModule": true,
+		"rewriteRelativeImportExtensions": true,
 		/* strictness */
-		// "strict": true,
-		"alwaysStrict": true,
-		"noImplicitAny": true,
+		"strict": true,
 		"noImplicitOverride": true,
 		// "noUncheckedIndexedAccess": true,
-		"strictNullChecks": true,
-		"noImplicitThis": true,
 		/* other */
-		// where types are omitted. point package.json `exports` (import and require) / `types` field to these
-		"declarationDir": "./dist/types",
 		"allowSyntheticDefaultImports": true,
-		"removeComments": true,
+		// keep JSDoc such as @deprecated in the published declarations
+		"removeComments": false,
 		"preserveConstEnums": true,
 		"forceConsistentCasingInFileNames": true,
-		"baseUrl": ".",
 		"types": [
 			"vitest/globals"
 		]

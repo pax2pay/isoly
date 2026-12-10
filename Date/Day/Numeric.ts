@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import type { Day } from "./"
+import type { Day } from "./index.ts"
 
 export type Numeric = (typeof Numeric.values)[number]
 

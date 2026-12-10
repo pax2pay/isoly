@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import { DateSpan } from "../DateSpan"
+import { DateSpan } from "../DateSpan/index.ts"
 
 export interface TimeSpan extends DateSpan {
 	hours?: number
@@ -9,7 +9,7 @@ export interface TimeSpan extends DateSpan {
 }
 
 export namespace TimeSpan {
-	export const type = DateSpan.type.extend<TimeSpan>(
+	export const type: ReturnType<typeof DateSpan.type.extend<TimeSpan>> = DateSpan.type.extend<TimeSpan>(
 		{
 			hours: isly.number().optional(),
 			minutes: isly.number().optional(),
@@ -60,8 +60,8 @@ export namespace TimeSpan {
 	): TimeSpan {
 		return rights.reduce(
 			(result, span) =>
-				Object.entries<number | undefined>(span).reduce(
-					(result, [key, right]: [keyof TimeSpan, number | undefined]) =>
+				(Object.entries(span) as [keyof TimeSpan, number | undefined][]).reduce(
+					(result, [key, right]) =>
 						(({ [key]: left, ...result }) =>
 							Object.assign(result, { [key]: +operation(left ?? 0, right ?? 0).toFixed(9) }))(result),
 					result

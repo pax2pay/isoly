@@ -1,4 +1,4 @@
-import { isoly } from "../index"
+import * as isoly from "../index.ts"
 
 describe("Date", () => {
 	it("undefined", () => expect(isoly.Date.is(undefined)).toEqual(false))

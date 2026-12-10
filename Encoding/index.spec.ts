@@ -1,4 +1,4 @@
-import { isoly } from "../index"
+import * as isoly from "../index.ts"
 
 describe("Encoding", () => {
 	const sample = "\n\r\t\b 0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyzÅÄÖåäöÜüß"
@@ -18,7 +18,7 @@ describe("Encoding", () => {
 	it.each(["UTF-8", "ISO-8859-1"] as const)("decode(%s, undefined)", encoding =>
 		expect(isoly.Encoding.decode(encoding, undefined)).toEqual("")
 	)
-	it.each([
+	it.each<[string, string | undefined]>([
 		["US-ASCII", "ASCII"],
 		["ISO-IR-100", "ISO-8859-1"],
 		["CSISOLATIN1", "ISO-8859-1"],
@@ -34,6 +34,6 @@ describe("Encoding", () => {
 		["WE8ISO8859P1", "ISO-8859-1"],
 		["ISO 8859-1", "ISO-8859-1"],
 		["US-ASCll", undefined],
-		...isoly.Encoding.values.map(v => [v, v]),
+		...isoly.Encoding.values.map((v): [string, string] => [v, v]),
 	])("parse(%s)", (input, expected) => expect(isoly.Encoding.parse(input)).toEqual(expected))
 })

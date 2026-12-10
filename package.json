@@ -1,5 +1,5 @@
 {
-	"name": "isoly",
+	"name": "@pax2pay/isoly",
 	"version": "3.0.7",
 	"description": "Datatypes and functions specified by ISO-standards.",
 	"author": "Utily Contributors",
@@ -11,20 +11,20 @@
 	},
 	"homepage": "https://github.com/utily",
 	"type": "module",
-	"module": "./dist/mjs/index.js",
-	"types": "./dist/types/index.d.ts",
+	"sideEffects": false,
+	"types": "./dist/index.d.ts",
 	"exports": {
 		".": {
-			"import": {
-				"default": "./dist/mjs/index.js",
-				"types": "./dist/types/index.d.ts"
-			},
-			"require": {
-				"default": "./dist/cjs/index.js",
-				"types": "./dist/types/index.d.ts"
-			}
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
 		}
 	},
+	"files": [
+		"dist",
+		"**/*.ts",
+		"!**/*.spec.ts",
+		"!*.config.ts"
+	],
 	"git": {
 		"tagName": "v${version}"
 	},
@@ -34,8 +34,8 @@
 	"scripts": {
 		"lint": "eslint --max-warnings=0 '**/*.{ts,tsx}'",
 		"fix": "eslint '**/*.{ts,tsx}' --fix",
-		"build": "rimraf dist/* && tsc -p tsconfig.mjs.json && tsc -p tsconfig.cjs.json",
-		"test": "vitest --run",
+		"build": "rimraf dist/* && tsc -p tsconfig.mjs.json",
+		"test": "tsc --noEmit && vitest --run",
 		"coverage": "vitest --coverage",
 		"prepare": "npm run build",
 		"clean": "rimraf dist node_modules coverage",
@@ -63,7 +63,7 @@
 		"eslint-plugin-simple-import-sort": "^12.1.1",
 		"prettier": "3.10.1",
 		"rimraf": "^6.1.4",
-		"typescript": "^5.9.3",
+		"typescript": "~6.0.3",
 		"vitest": "^4.1.3"
 	},
 	"dependencies": {

@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import { Offset as TimeZoneOffset } from "./Offset"
+import { Offset as TimeZoneOffset } from "./Offset.ts"
 
 export type TimeZone = (typeof TimeZone.values)[number]
 

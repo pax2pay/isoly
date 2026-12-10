@@ -1,4 +1,4 @@
-import { isoly } from "../index"
+import * as isoly from "../index.ts"
 
 describe("isoly.Time.Second", () => {
 	it.each(["00", "59", "60"])("is(%s) == true", input => expect(isoly.Time.Second.is(input)).toBe(true))
