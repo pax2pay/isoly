@@ -9,7 +9,7 @@ export type GB = {
 }
 
 export namespace GB {
-	export const type = isly.object<GB>(
+	export const type: ReturnType<typeof isly.object<GB>> = isly.object<GB>(
 		{
 			countryCode: isly.string<"GB">("GB"),
 			street: isly.string(),

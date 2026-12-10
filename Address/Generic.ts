@@ -11,7 +11,7 @@ export type Generic = {
 }
 
 export namespace Generic {
-	export const type = isly.object<Generic>(
+	export const type: ReturnType<typeof isly.object<Generic>> = isly.object<Generic>(
 		{
 			countryCode: CountryCode.Alpha2.type,
 			street: isly.string(),

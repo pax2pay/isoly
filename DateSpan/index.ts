@@ -7,7 +7,7 @@ export interface DateSpan {
 }
 
 export namespace DateSpan {
-	export const type = isly.object<DateSpan>({
+	export const type: ReturnType<typeof isly.object<DateSpan>> = isly.object<DateSpan>({
 		years: isly.number().optional(),
 		months: isly.number().optional(),
 		days: isly.number().optional(),

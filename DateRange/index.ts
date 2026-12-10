@@ -7,7 +7,10 @@ export interface DateRange {
 }
 
 export namespace DateRange {
-	export const type = isly.object<DateRange>({ start: Date.type, end: Date.type }, "isoly.DateRange")
+	export const type: ReturnType<typeof isly.object<DateRange>> = isly.object<DateRange>(
+		{ start: Date.type, end: Date.type },
+		"isoly.DateRange"
+	)
 	export const is = type.is
 	export const flaw = type.flaw
 	export function create(start: Date, end: Date): DateRange
