@@ -24,6 +24,17 @@
 				"message": "Relative imports must name the .ts file, for example \"./Precision.ts\" or \"./Address/index.ts\"."
 			}
 		],
+		"no-restricted-imports": [
+			"error",
+			{
+				"paths": [
+					{
+						"name": "zod",
+						"message": "Import from \"zod/mini\". Classic zod adds about 450 KB to a worker."
+					}
+				]
+			}
+		],
 		"prettier/prettier": [
 			"warn",
 			{
@@ -84,5 +95,15 @@
 			}
 		]
 	},
+	"overrides": [
+		{
+			"files": [
+				"*.spec.ts"
+			],
+			"rules": {
+				"no-restricted-imports": "off"
+			}
+		}
+	],
 	"settings": {}
 }

@@ -91,4 +91,25 @@ describe("is", () => {
 				})
 				.map(([path]) => path)
 		).toEqual([]))
+	it("has no flaw", () =>
+		expect(
+			namespaces()
+				.filter(([, namespace]) => "flaw" in namespace)
+				.map(([path]) => path)
+		).toEqual([]))
+	it("rejects null in optional fields", () => {
+		expect(isoly.DateSpan.is({ years: null })).toBe(false)
+		expect(isoly.Date.Numeric.is({ days: null })).toBe(false)
+		expect(isoly.TimeSpan.is({ hours: null })).toBe(false)
+		expect(isoly.Time.Numeric.is({ hours: null })).toBe(false)
+		expect(
+			isoly.Address.Generic.is({
+				countryCode: "DE",
+				street: "Straße 1",
+				zipCode: "10115",
+				city: "Berlin",
+				county: null,
+			})
+		).toBe(false)
+	})
 })

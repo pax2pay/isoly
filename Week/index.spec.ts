@@ -14,6 +14,8 @@ describe("isoly.Week", () => {
 		["2024-W01", true],
 		["2024-W1", false],
 		["2024-W001", false],
+		["2024-W00", false],
+		["2024-W54", false],
 		["2024-W", false],
 		["2025-W52", true],
 		["2025-WNaN", false],

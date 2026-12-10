@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as z from "zod/mini"
 import type { Date } from "./index.ts"
 
 export interface Numeric {
@@ -8,12 +8,12 @@ export interface Numeric {
 }
 
 export namespace Numeric {
-	export const type: ReturnType<typeof isly.object<Numeric>> = isly.object<Numeric>(
-		{ years: isly.number().optional(), months: isly.number().optional(), days: isly.number().optional() },
-		"isoly.Date.Numeric"
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type = z.object({
+		years: z.optional(z.number()),
+		months: z.optional(z.number()),
+		days: z.optional(z.number()),
+	})
+	export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	export function parse(value: Date | string | undefined): Numeric {
 		const [year, month, day] =
 			value

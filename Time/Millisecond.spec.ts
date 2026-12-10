@@ -15,6 +15,9 @@ describe("isoly.Time.Millisecond", () => {
 		["123", 123],
 		["999", 999],
 	])("parse('%s') == %d", (input, expected) => expect(isoly.Time.Millisecond.parse(input)).toBe(expected))
+	it.each(["1000", "abc"])("parse('%s') == undefined", input =>
+		expect(isoly.Time.Millisecond.parse(input)).toBeUndefined()
+	)
 	it.each([
 		[0, "000"],
 		[123, "123"],

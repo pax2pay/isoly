@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as z from "zod/mini"
 
 export type SE = {
 	countryCode: "SE"
@@ -8,15 +8,11 @@ export type SE = {
 }
 
 export namespace SE {
-	export const type: ReturnType<typeof isly.object<SE>> = isly.object<SE>(
-		{
-			countryCode: isly.string<"SE">("SE"),
-			street: isly.string(),
-			zipCode: isly.string(),
-			city: isly.string(),
-		},
-		"isoly.Address.SE"
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type = z.object({
+		countryCode: z.literal("SE"),
+		street: z.string(),
+		zipCode: z.string(),
+		city: z.string(),
+	})
+	export const is = (value: unknown): value is SE => type.safeParse(value).success
 }

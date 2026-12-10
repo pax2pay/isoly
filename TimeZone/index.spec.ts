@@ -9,4 +9,7 @@ describe("TimeZone", () => {
 	it.each(["GMT", "Europe/Göteborg", "+01:00", undefined, "timezone", "TZ", "Z", ""])("is not %s", timeZone =>
 		expect(isoly.TimeZone.is(timeZone)).toBe(false)
 	)
+	it.each(["+1", "+01", undefined])("Offset.parse(%s) == undefined", offset =>
+		expect(isoly.TimeZone.Offset.parse(offset)).toBeUndefined()
+	)
 })
