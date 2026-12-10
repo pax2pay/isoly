@@ -16,10 +16,5 @@ export default defineConfig({
 		isolate: false,
 		exclude: ["node_modules", "dist"],
 		pool: "threads",
-		server: {
-			deps: {
-				inline: ["isly"],
-			},
-		},
 	},
 })

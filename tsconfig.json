@@ -5,9 +5,7 @@
 		"lib": [
 			"ES2023",
 		],
-		// interim: use "nodenext" once isly is replaced, under "nodenext" isly's types silently become `any`
-		"module": "esnext",
-		"moduleResolution": "bundler",
+		"module": "nodenext",
 		// javascript, declarations and declaration maps side by side. point package.json `exports` / `types` here
 		"outDir": "dist",
 		"declaration": true,
