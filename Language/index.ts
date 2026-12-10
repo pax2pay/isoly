@@ -189,7 +189,7 @@ export namespace Language {
 		"za",
 		"zu",
 	] as const
-	export const type: z.ZodMiniType<Language> = z.enum(values)
+	export const type: z.ZodMiniType<Language, Language> = z.enum(values)
 	export const is = (value: unknown): value is Language => type.safeParse(value).success
 	export function toName(language: Language): string {
 		const names: Record<Language, string> = {

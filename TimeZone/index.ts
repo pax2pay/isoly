@@ -477,6 +477,6 @@ export namespace TimeZone {
 		"UTC",
 		"WET",
 	] as const
-	export const type: z.ZodMiniType<TimeZone> = z.enum(values)
+	export const type: z.ZodMiniType<TimeZone, TimeZone> = z.enum(values)
 	export const is = (value: unknown): value is TimeZone => type.safeParse(value).success
 }

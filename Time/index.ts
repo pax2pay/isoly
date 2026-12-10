@@ -16,7 +16,7 @@ export namespace Time {
 	export import Precision = TimePrecision
 	export import Second = TimeSecond
 
-	export const type: z.ZodMiniType<Time> = z.custom<Time>(value => {
+	export const type: z.ZodMiniType<Time, Time> = z.custom<Time>(value => {
 		const splitted =
 			typeof value == "string" && /^\d{2}(?::\d{2}(?::\d{2}(?:\.\d{3})?)?)?$/.test(value) && Time.split(value)
 		return (

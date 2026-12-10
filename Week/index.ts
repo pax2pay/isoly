@@ -9,7 +9,7 @@ export type Week = `${number}-W${Week.Number}`
 export namespace Week {
 	export import Number = WeekNumber
 	export import Parts = WeekParts
-	export const type: z.ZodMiniType<Week> = z.custom<Week>(value => {
+	export const type: z.ZodMiniType<Week, Week> = z.custom<Week>(value => {
 		const match = (typeof value == "string" && /^(\d{4})-W(\d{2})$/.exec(value)) || []
 		return (
 			Date.Year.is(match[1]) &&

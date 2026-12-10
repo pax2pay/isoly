@@ -60,6 +60,6 @@ export namespace Number {
 		"52",
 		"53",
 	] as const
-	export const type: z.ZodMiniType<Number> = z.enum(values)
+	export const type: z.ZodMiniType<Number, Number> = z.enum(values)
 	export const is = (value: unknown): value is Number => type.safeParse(value).success
 }

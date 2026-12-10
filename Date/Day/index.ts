@@ -38,7 +38,7 @@ export namespace Day {
 		"30",
 		"31",
 	] as const
-	export const type: z.ZodMiniType<Day> = z.enum(values)
+	export const type: z.ZodMiniType<Day, Day> = z.enum(values)
 	export const is = (value: unknown): value is Day => type.safeParse(value).success
 	export function create(value: Day.Numeric): Day
 	export function create(value: number): Day | undefined
