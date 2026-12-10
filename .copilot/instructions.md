@@ -6,7 +6,7 @@
 - Avoid using any deprecated APIs or libraries.
 - Use the projects linting rules, don't suggest code breaking them.
 - Always have a namespace when creating a type, even if empty
-- For all exported `type` and `interface` declarations provide `type`, `is` and `flaw` definitions.
+- For all exported `type` and `interface` declarations provide `type` (a `zod/mini` schema) and `is` definitions.
 
 # Coding Standards
 
@@ -17,7 +17,7 @@
 - Prefer expressions over statements.
 - Never use unnecessary braces.
 - Rely on type system and only use `===` and `!==` when strictly necessary.
-- In tests, always import the top level export from the packages index file like this: `import { isoly } from "../index"` with adjustments for path.
+- In tests, always import the top level export from the packages index file like this: `import * as isoly from "../index.ts"` with adjustments for path.
 - In tests, prefer using `it.each` where possible.
 - Don't use braces in lambda function when not required.
 - Prefer single word identifier names.

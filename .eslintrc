@@ -3,8 +3,7 @@
 	"parser": "@typescript-eslint/parser",
 	"plugins": [
 		"@typescript-eslint",
-		"prettier",
-		"simple-import-sort"
+		"prettier"
 	],
 	"extends": [
 		"eslint:recommended",
@@ -64,36 +63,7 @@
 		],
 		"@typescript-eslint/explicit-module-boundary-types": "off",
 		"no-case-declarations": "off",
-		"no-inner-declarations": "off",
-		"sort-imports": "off",
-		"simple-import-sort/imports": [
-			"error",
-			{
-				"groups": [
-					[
-						"@stencil/core",
-						"cryptly",
-						"flagly",
-						"gracely",
-						"isoly",
-						"paramly",
-						"selectively",
-						"langly",
-						"tidily",
-						"uply",
-						"authly",
-						"persistly",
-						"servly",
-						"servly-azure",
-						"smoothly",
-						"^\\u0000",
-						"^@?\\w",
-						"^",
-						"^\\."
-					]
-				]
-			}
-		]
+		"no-inner-declarations": "off"
 	},
 	"overrides": [
 		{
