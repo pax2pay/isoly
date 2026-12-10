@@ -17,6 +17,13 @@
 			"error",
 			"all"
 		],
+		"no-restricted-syntax": [
+			"error",
+			{
+				"selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration)[source.value=/^\\./]:not([source.value=/\\.ts$/])",
+				"message": "Relative imports must name the .ts file, for example \"./Precision.ts\" or \"./Address/index.ts\"."
+			}
+		],
 		"prettier/prettier": [
 			"warn",
 			{

@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import type { Year } from "./index"
+import type { Year } from "./index.ts"
 
 export type Numeric = number
 export namespace Numeric {

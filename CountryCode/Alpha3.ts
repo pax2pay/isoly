@@ -1,6 +1,6 @@
 import { isly } from "isly"
-import { Alpha2 } from "./Alpha2"
-import { Numeric } from "./Numeric"
+import { Alpha2 } from "./Alpha2.ts"
+import { Numeric } from "./Numeric.ts"
 
 export type Alpha3 = (typeof Alpha3.values)[number]
 

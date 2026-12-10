@@ -1,6 +1,6 @@
 import { isly } from "isly"
-import { Year } from "../Year"
-import { Numeric as MonthNumeric } from "./Numeric"
+import { Year } from "../Year/index.ts"
+import { Numeric as MonthNumeric } from "./Numeric.ts"
 
 export type Month = (typeof Month.values)[number]
 

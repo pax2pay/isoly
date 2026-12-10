@@ -1,4 +1,4 @@
-import { isoly } from "../index"
+import { isoly } from "../index.ts"
 
 describe("Address", () => {
 	const defaultAddress: isoly.Address.Generic = {

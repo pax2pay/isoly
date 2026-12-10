@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import { Date } from "../Date"
+import { Date } from "../Date/index.ts"
 
 export type Month = `${number}-${Date.Month}`
 

@@ -1,7 +1,7 @@
 import { isly } from "isly"
-import { Date } from "../Date"
-import { DayOfWeek } from "../DayOfWeek"
-import { Number } from "./Number"
+import { Date } from "../Date/index.ts"
+import { DayOfWeek } from "../DayOfWeek/index.ts"
+import { Number } from "./Number/index.ts"
 
 export interface Parts {
 	year: number

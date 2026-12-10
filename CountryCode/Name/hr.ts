@@ -1,4 +1,4 @@
-import { Alpha2 } from "../Alpha2"
+import { Alpha2 } from "../Alpha2.ts"
 
 export namespace hr {
 	export const names: Record<Alpha2, string> = {

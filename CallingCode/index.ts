@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import { CountryCode } from "../CountryCode"
+import { CountryCode } from "../CountryCode/index.ts"
 
 export type CallingCode = (typeof CallingCode.values)[number]
 

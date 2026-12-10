@@ -1,5 +1,5 @@
 import { isly } from "isly"
-import { Numeric as NumberNumeric } from "./Numeric"
+import { Numeric as NumberNumeric } from "./Numeric.ts"
 
 export type Number = (typeof Number.values)[number]
 

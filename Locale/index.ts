@@ -1,6 +1,6 @@
 import { isly } from "isly"
-import { CountryCode } from "../CountryCode"
-import { Language } from "../Language"
+import { CountryCode } from "../CountryCode/index.ts"
+import { Language } from "../Language/index.ts"
 export type Locale = (typeof Locale.values)[number]
 
 export namespace Locale {
