@@ -26,7 +26,8 @@
 		// "noUncheckedIndexedAccess": true,
 		/* other */
 		"allowSyntheticDefaultImports": true,
-		"removeComments": true,
+		// keep JSDoc such as @deprecated in the published declarations
+		"removeComments": false,
 		"preserveConstEnums": true,
 		"forceConsistentCasingInFileNames": true,
 		"types": [

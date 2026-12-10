@@ -1,9 +1,11 @@
+import { Code } from "./Currency/Code.ts"
+
 export { Address } from "./Address/index.ts"
 export { CallingCode } from "./CallingCode/index.ts"
 export { CountryCode } from "./CountryCode/index.ts"
 export { Currency } from "./Currency/index.ts"
 /** @deprecated Use Currency.Code. */
-export { Code as CurrencyCode } from "./Currency/Code.ts"
+export import CurrencyCode = Code
 export { Date } from "./Date/index.ts"
 export { DateRange } from "./DateRange/index.ts"
 export { DateSpan } from "./DateSpan/index.ts"
