@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { DateSpan } from "../DateSpan/index.ts"
 
 export interface TimeSpan extends DateSpan {
@@ -9,11 +9,14 @@ export interface TimeSpan extends DateSpan {
 }
 
 export namespace TimeSpan {
-	export const type = z.extend(DateSpan.type, {
-		hours: z.optional(z.number()),
-		minutes: z.optional(z.number()),
-		seconds: z.optional(z.number()),
-		milliseconds: z.optional(z.number()),
+	export const type: zod.ZodMiniType<TimeSpan> = zod.object({
+		years: zod.optional(zod.number()),
+		months: zod.optional(zod.number()),
+		days: zod.optional(zod.number()),
+		hours: zod.optional(zod.number()),
+		minutes: zod.optional(zod.number()),
+		seconds: zod.optional(zod.number()),
+		milliseconds: zod.optional(zod.number()),
 	})
 	export const is = (value: unknown): value is TimeSpan => type.safeParse(value).success
 	export function toHours(value: TimeSpan, round?: Round): number {

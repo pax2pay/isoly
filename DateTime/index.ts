@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { Locale } from "../Locale/index.ts"
 import { Time } from "../Time/index.ts"
@@ -10,7 +10,7 @@ export type DateTime = string
 
 export namespace DateTime {
 	export import Numeric = DateTimeNumeric
-	export const type: z.ZodMiniType<DateTime, DateTime> = z.custom<DateTime>(value => {
+	export const type: zod.ZodMiniType<DateTime> = zod.custom<DateTime>(value => {
 		const splitted = typeof value == "string" && DateTime.split(value)
 		return (
 			splitted &&

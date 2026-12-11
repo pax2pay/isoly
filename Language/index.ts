@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 
 export type Language = (typeof Language.values)[number]
 
@@ -189,7 +189,7 @@ export namespace Language {
 		"za",
 		"zu",
 	] as const
-	export const type: z.ZodMiniType<Language, Language> = z.enum(values)
+	export const type: zod.ZodMiniType<Language> = zod.enum(values)
 	export const is = (value: unknown): value is Language => type.safeParse(value).success
 	export function toName(language: Language): string {
 		const names: Record<Language, string> = {

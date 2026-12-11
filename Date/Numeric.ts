@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import type { Date } from "./index.ts"
 
 export interface Numeric {
@@ -8,10 +8,10 @@ export interface Numeric {
 }
 
 export namespace Numeric {
-	export const type = z.object({
-		years: z.optional(z.number()),
-		months: z.optional(z.number()),
-		days: z.optional(z.number()),
+	export const type: zod.ZodMiniType<Numeric> = zod.object({
+		years: zod.optional(zod.number()),
+		months: zod.optional(zod.number()),
+		days: zod.optional(zod.number()),
 	})
 	export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	export function parse(value: Date | string | undefined): Numeric {

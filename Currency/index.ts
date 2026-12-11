@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Code as CurrencyCode } from "./Code.ts"
 
 export type Currency = (typeof Currency.values)[number]
@@ -185,7 +185,7 @@ export namespace Currency {
 		"ZMW",
 		"ZWL",
 	] as const
-	export const type: z.ZodMiniType<Currency, Currency> = z.enum(values)
+	export const type: zod.ZodMiniType<Currency> = zod.enum(values)
 	export const is = (value: unknown): value is Currency => type.safeParse(value).success
 	export type Code = CurrencyCode
 	export const Code = CurrencyCode

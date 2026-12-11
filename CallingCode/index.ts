@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { CountryCode } from "../CountryCode/index.ts"
 
 export type CallingCode = (typeof CallingCode.values)[number]
@@ -248,7 +248,7 @@ export namespace CallingCode {
 		"+260",
 		"+263",
 	] as const
-	export const type: z.ZodMiniType<CallingCode, CallingCode> = z.enum(values)
+	export const type: zod.ZodMiniType<CallingCode> = zod.enum(values)
 	export const is = (value: unknown): value is CallingCode => type.safeParse(value).success
 	export function from(country: CountryCode.Alpha2): CallingCode | undefined {
 		return alpha2toCallingCode[country]

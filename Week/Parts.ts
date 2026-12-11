@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { DayOfWeek } from "../DayOfWeek/index.ts"
 import { Number } from "./Number/index.ts"
@@ -9,7 +9,7 @@ export interface Parts {
 }
 
 export namespace Parts {
-	export const type = z.object({ year: z.number(), week: Number.Numeric.type })
+	export const type: zod.ZodMiniType<Parts> = zod.object({ year: zod.number(), week: Number.Numeric.type })
 	export const is = (value: unknown): value is Parts => type.safeParse(value).success
 
 	export function from(date: Date): Parts {

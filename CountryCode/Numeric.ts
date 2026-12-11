@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Alpha2 } from "./Alpha2.ts"
 import { Alpha3 } from "./Alpha3.ts"
 
@@ -18,7 +18,7 @@ export namespace Numeric {
 		740, 744, 748, 752, 756, 760, 762, 764, 768, 772, 776, 780, 784, 788, 792, 795, 796, 798, 800, 804, 807, 818, 826,
 		831, 832, 833, 834, 840, 850, 854, 858, 860, 862, 876, 882, 887, 894, 926,
 	] as const
-	export const type: z.ZodMiniType<Numeric, Numeric> = z.literal(values)
+	export const type: zod.ZodMiniType<Numeric> = zod.literal(values)
 	export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	export function from(country: Alpha2 | Alpha3): Numeric {
 		return Alpha2.is(country) ? alpha2ToNumeric[country] : from(Alpha2.from(country))

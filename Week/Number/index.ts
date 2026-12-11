@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Numeric as NumberNumeric } from "./Numeric.ts"
 
 export type Number = (typeof Number.values)[number]
@@ -60,6 +60,6 @@ export namespace Number {
 		"52",
 		"53",
 	] as const
-	export const type: z.ZodMiniType<Number, Number> = z.enum(values)
+	export const type: zod.ZodMiniType<Number> = zod.enum(values)
 	export const is = (value: unknown): value is Number => type.safeParse(value).success
 }

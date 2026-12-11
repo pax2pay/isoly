@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Alpha3 } from "./Alpha3.ts"
 import { Numeric } from "./Numeric.ts"
 
@@ -257,7 +257,7 @@ export namespace Alpha2 {
 		"ZM",
 		"ZW",
 	] as const
-	export const type: z.ZodMiniType<Alpha2, Alpha2> = z.enum(values)
+	export const type: zod.ZodMiniType<Alpha2> = zod.enum(values)
 	export const is = (value: unknown): value is Alpha2 => type.safeParse(value).success
 	export function from(country: Numeric | Alpha3): Alpha2
 	export function from(country: Numeric | number | Alpha3 | string): Alpha2 | undefined
