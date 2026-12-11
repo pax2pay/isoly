@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Alpha2 } from "./Alpha2.ts"
 import { Numeric } from "./Numeric.ts"
 
@@ -257,7 +257,7 @@ export namespace Alpha3 {
 		"ZMB",
 		"ZWE",
 	] as const
-	export const type: z.ZodMiniType<Alpha3, Alpha3> = z.enum(values)
+	export const type: zod.ZodMiniType<Alpha3> = zod.enum(values)
 	export const is = (value: unknown): value is Alpha3 => type.safeParse(value).success
 	export function from(country: Alpha2 | Numeric): Alpha3 {
 		return typeof country == "number" ? from(Alpha2.from(country)) : alpha2ToAlpha3[country]

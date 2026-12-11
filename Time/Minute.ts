@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 
 export type Minute = (typeof Minute.values)[number]
 
@@ -65,7 +65,7 @@ export namespace Minute {
 		"58",
 		"59",
 	] as const
-	export const type: z.ZodMiniType<Minute, Minute> = z.enum(values)
+	export const type: zod.ZodMiniType<Minute> = zod.enum(values)
 	export const is = (value: unknown): value is Minute => type.safeParse(value).success
 	export type Numeric = (typeof Numeric.values)[number]
 	export namespace Numeric {
@@ -74,7 +74,7 @@ export namespace Minute {
 			31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
 			59,
 		] as const
-		export const type: z.ZodMiniType<Numeric, Numeric> = z.literal(values)
+		export const type: zod.ZodMiniType<Numeric> = zod.literal(values)
 		export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	}
 	export function parse(value: Minute): Minute.Numeric

@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 
 export type GB = {
 	countryCode: "GB"
@@ -9,12 +9,12 @@ export type GB = {
 }
 
 export namespace GB {
-	export const type = z.object({
-		countryCode: z.literal("GB"),
-		street: z.string(),
-		building: z.string(),
-		zipCode: z.string(),
-		city: z.string(),
+	export const type: zod.ZodMiniType<GB> = zod.object({
+		countryCode: zod.literal("GB"),
+		street: zod.string(),
+		building: zod.string(),
+		zipCode: zod.string(),
+		city: zod.string(),
 	})
 	export const is = (value: unknown): value is GB => type.safeParse(value).success
 }

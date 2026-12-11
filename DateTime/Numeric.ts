@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { Time } from "../Time/index.ts"
 import { Precision } from "../Time/Precision.ts"
@@ -8,9 +8,9 @@ import { DateTime } from "./index.ts"
 export type Numeric = Date.Numeric & Time.Numeric & { zone?: TimeZone.Offset }
 
 export namespace Numeric {
-	const withZone = z.object({ zone: z.optional(TimeZone.Offset.type) })
-	// a z.union would return the first member that matches, without the fields only the others declare
-	export const type: z.ZodMiniType<Numeric, Numeric> = z.custom<Numeric>(
+	const withZone = zod.object({ zone: zod.optional(TimeZone.Offset.type) })
+	// a zod.union would return the first member that matches, without the fields only the others declare
+	export const type: zod.ZodMiniType<Numeric> = zod.custom<Numeric>(
 		value => Date.Numeric.is(value) || Time.Numeric.is(value) || withZone.safeParse(value).success
 	)
 	export const is = (value: unknown): value is Numeric => type.safeParse(value).success

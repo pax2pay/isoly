@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Iso88591 } from "./Iso88591.ts"
 import { Transcoder } from "./Transcoder.ts"
 import { Utf8 } from "./Utf8.ts"
@@ -77,7 +77,7 @@ export namespace Encoding {
 		"ISO-2022-KR",
 		"T.51",
 	] as const
-	export const type: z.ZodMiniType<Encoding, Encoding> = z.enum(values)
+	export const type: zod.ZodMiniType<Encoding> = zod.enum(values)
 	export const is = (value: unknown): value is Encoding => type.safeParse(value).success
 	export function parse(value: string): Encoding | undefined {
 		let result: Encoding | undefined

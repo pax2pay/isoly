@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 
 export type Second = (typeof Second.values)[number]
 
@@ -66,7 +66,7 @@ export namespace Second {
 		"59",
 		"60", // Added leap second
 	] as const
-	export const type: z.ZodMiniType<Second, Second> = z.enum(values)
+	export const type: zod.ZodMiniType<Second> = zod.enum(values)
 	export const is = (value: unknown): value is Second => type.safeParse(value).success
 	export type Numeric = (typeof Numeric.values)[number]
 	export namespace Numeric {
@@ -133,7 +133,7 @@ export namespace Second {
 			59,
 			60, // Added leap second
 		] as const
-		export const type: z.ZodMiniType<Numeric, Numeric> = z.literal(values)
+		export const type: zod.ZodMiniType<Numeric> = zod.literal(values)
 		export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	}
 	export function parse(value: Second): Second.Numeric

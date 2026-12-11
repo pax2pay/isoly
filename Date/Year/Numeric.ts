@@ -1,9 +1,9 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import type { Year } from "./index.ts"
 
 export type Numeric = number
 export namespace Numeric {
-	export const type: z.ZodMiniType<Numeric, Numeric> = z.custom<Numeric>(
+	export const type: zod.ZodMiniType<Numeric> = zod.custom<Numeric>(
 		value =>
 			typeof value == "number" && Number.isFinite(value) && value >= 0 && value <= 9999 && Number.isInteger(value)
 	)

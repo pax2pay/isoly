@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { DateTime } from "../DateTime/index.ts"
 import { TimeSpan } from "../TimeSpan/index.ts"
 
@@ -8,7 +8,7 @@ export interface TimeRange {
 }
 
 export namespace TimeRange {
-	export const type = z.object({
+	export const type: zod.ZodMiniType<TimeRange> = zod.object({
 		start: DateTime.type,
 		end: DateTime.type,
 	})

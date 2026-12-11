@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 
 export type Offset = (typeof Offset.values)[number]
 
@@ -45,7 +45,7 @@ export namespace Offset {
 		"+13:00",
 		"+14:00",
 	] as const
-	export const type: z.ZodMiniType<Offset, Offset> = z.enum(values)
+	export const type: zod.ZodMiniType<Offset> = zod.enum(values)
 	export const is = (value: unknown): value is Offset => type.safeParse(value).success
 	export function parse(value: Offset | string | undefined): Offset | undefined {
 		return is(value) ? value : undefined

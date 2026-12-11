@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { DateSpan } from "../DateSpan/index.ts"
 import { Locale } from "../Locale/index.ts"
 import { Day as DateDay } from "./Day/index.ts"
@@ -14,7 +14,7 @@ export namespace Date {
 	export import Numeric = DateNumeric
 	export import Year = DateYear
 
-	export const type: z.ZodMiniType<Date, Date> = z.custom<Date>(value => {
+	export const type: zod.ZodMiniType<Date> = zod.custom<Date>(value => {
 		const splitted = typeof value == "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Date.split(value)
 		return (
 			splitted &&

@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Hour as TimeHour } from "./Hour.ts"
 import { Millisecond as TimeMillisecond } from "./Millisecond.ts"
 import { Minute as TimeMinute } from "./Minute.ts"
@@ -16,7 +16,7 @@ export namespace Time {
 	export import Precision = TimePrecision
 	export import Second = TimeSecond
 
-	export const type: z.ZodMiniType<Time, Time> = z.custom<Time>(value => {
+	export const type: zod.ZodMiniType<Time> = zod.custom<Time>(value => {
 		const splitted =
 			typeof value == "string" && /^\d{2}(?::\d{2}(?::\d{2}(?:\.\d{3})?)?)?$/.test(value) && Time.split(value)
 		return (

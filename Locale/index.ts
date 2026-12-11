@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { CountryCode } from "../CountryCode/index.ts"
 import { Language } from "../Language/index.ts"
 export type Locale = (typeof Locale.values)[number]
@@ -216,7 +216,7 @@ export namespace Locale {
 		"zh-TW",
 		"zu-ZA",
 	] as const
-	export const type: z.ZodMiniType<Locale, Locale> = z.enum(values)
+	export const type: zod.ZodMiniType<Locale> = zod.enum(values)
 	export const is = (value: unknown): value is Locale => type.safeParse(value).success
 
 	export function toLanguage(locale: Locale): Language | undefined {

@@ -1,4 +1,4 @@
-import * as z from "zod/mini"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { DayOfWeek } from "../DayOfWeek/index.ts"
 import { Number as WeekNumber } from "./Number/index.ts"
@@ -9,7 +9,7 @@ export type Week = `${number}-W${Week.Number}`
 export namespace Week {
 	export import Number = WeekNumber
 	export import Parts = WeekParts
-	export const type: z.ZodMiniType<Week, Week> = z.custom<Week>(value => {
+	export const type: zod.ZodMiniType<Week> = zod.custom<Week>(value => {
 		const match = (typeof value == "string" && /^(\d{4})-W(\d{2})$/.exec(value)) || []
 		return (
 			Date.Year.is(match[1]) &&
