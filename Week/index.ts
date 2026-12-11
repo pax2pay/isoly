@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { DayOfWeek } from "../DayOfWeek/index.ts"
 import { Number as WeekNumber } from "./Number/index.ts"
@@ -9,18 +9,14 @@ export type Week = `${number}-W${Week.Number}`
 export namespace Week {
 	export import Number = WeekNumber
 	export import Parts = WeekParts
-	export const type = isly.named(
-		"isoly.Week",
-		isly.string<Week>(value => {
-			const match = /^(\d{4})-W(\d{2})$/.exec(value) ?? []
-			return (
-				Date.Year.is(match[1]) &&
-				(WeekNumber.Numeric.parse(match[2]) ?? 54) <= WeekParts.lastWeek(Date.Year.Numeric.parse(match[1]))
-			)
-		}, "YYYY-Www")
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Week> = zod.custom<Week>(value => {
+		const match = (typeof value == "string" && /^(\d{4})-W(\d{2})$/.exec(value)) || []
+		return (
+			Date.Year.is(match[1]) &&
+			(WeekNumber.Numeric.parse(match[2]) ?? 54) <= WeekParts.lastWeek(Date.Year.Numeric.parse(match[1]))
+		)
+	})
+	export const is = (value: unknown): value is Week => type.safeParse(value).success
 
 	export function split(week: Week): [number, Week.Number.Numeric] {
 		return week.split("-W").map(globalThis.Number) as [number, Week.Number.Numeric]

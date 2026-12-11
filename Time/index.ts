@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { Hour as TimeHour } from "./Hour.ts"
 import { Millisecond as TimeMillisecond } from "./Millisecond.ts"
 import { Minute as TimeMinute } from "./Minute.ts"
@@ -16,22 +16,19 @@ export namespace Time {
 	export import Precision = TimePrecision
 	export import Second = TimeSecond
 
-	export const type = isly.named(
-		"isoly.Time",
-		isly.string<Time>((value: string) => {
-			const splitted = /^\d{2}(?::\d{2}(?::\d{2}(?:\.\d{3})?)?)?$/.test(value) && Time.split(value)
-			return (
-				splitted &&
-				Time.Hour.type.is(splitted[0]) &&
-				Time.Minute.type.optional().is(splitted[1]) &&
-				Time.Second.type.optional().is(splitted[2]) &&
-				Time.Millisecond.type.optional().is(splitted[3]) &&
-				(splitted[2] != "60" || (splitted[0] == "23" && splitted[1] == "59")) // only allow leap second at 23:59
-			)
-		}, "HH:mm:ss.fff")
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Time> = zod.custom<Time>(value => {
+		const splitted =
+			typeof value == "string" && /^\d{2}(?::\d{2}(?::\d{2}(?:\.\d{3})?)?)?$/.test(value) && Time.split(value)
+		return (
+			splitted &&
+			Time.Hour.is(splitted[0]) &&
+			(splitted[1] == undefined || Time.Minute.is(splitted[1])) &&
+			(splitted[2] == undefined || Time.Second.is(splitted[2])) &&
+			(splitted[3] == undefined || Time.Millisecond.is(splitted[3])) &&
+			(splitted[2] != "60" || (splitted[0] == "23" && splitted[1] == "59")) // only allow leap second at 23:59
+		)
+	})
+	export const is = (value: unknown): value is Time => type.safeParse(value).success
 	export function create(epoch: number): Time
 	export function create(epoch: number, precision: Precision): Time
 	export function create(numeric: Numeric): Time

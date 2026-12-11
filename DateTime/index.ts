@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { Locale } from "../Locale/index.ts"
 import { Time } from "../Time/index.ts"
@@ -10,15 +10,16 @@ export type DateTime = string
 
 export namespace DateTime {
 	export import Numeric = DateTimeNumeric
-	export const type = isly.named(
-		"isoly.DateTime",
-		isly.string<DateTime>((value: string) => {
-			const { date, time, timeZoneOffset } = DateTime.split(value)
-			return Date.is(date) && Time.type.optional().is(time) && TimeZone.Offset.type.optional().is(timeZoneOffset)
-		})
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<DateTime> = zod.custom<DateTime>(value => {
+		const splitted = typeof value == "string" && DateTime.split(value)
+		return (
+			splitted &&
+			Date.is(splitted.date) &&
+			(splitted.time == undefined || Time.is(splitted.time)) &&
+			(splitted.timeZoneOffset == undefined || TimeZone.Offset.is(splitted.timeZoneOffset))
+		)
+	})
+	export const is = (value: unknown): value is DateTime => type.safeParse(value).success
 	export function split(value: DateTime): {
 		date: Date
 		time: Time | undefined

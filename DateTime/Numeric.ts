@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 import { Time } from "../Time/index.ts"
 import { Precision } from "../Time/Precision.ts"
@@ -8,13 +8,12 @@ import { DateTime } from "./index.ts"
 export type Numeric = Date.Numeric & Time.Numeric & { zone?: TimeZone.Offset }
 
 export namespace Numeric {
-	export const type = isly.union<Numeric>(
-		Date.Numeric.type,
-		Time.Numeric.type,
-		isly.object<{ zone?: TimeZone.Offset }>({ zone: TimeZone.Offset.type.optional() })
+	const withZone = zod.object({ zone: zod.optional(TimeZone.Offset.type) })
+	// a zod.union would return the first member that matches, without the fields only the others declare
+	export const type: zod.ZodMiniType<Numeric> = zod.custom<Numeric>(
+		value => Date.Numeric.is(value) || Time.Numeric.is(value) || withZone.safeParse(value).success
 	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	export function parse(value: DateTime | string): Numeric {
 		const [date, splitted]: (string | undefined)[] = value.split("T", 2)
 		const [time, zone]: (string | undefined)[] = splitted?.split(/(Z|[+-].{5})?$/, 2) ?? []

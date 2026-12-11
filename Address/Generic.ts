@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { CountryCode } from "../CountryCode/index.ts"
 
 export type Generic = {
@@ -11,17 +11,13 @@ export type Generic = {
 }
 
 export namespace Generic {
-	export const type: ReturnType<typeof isly.object<Generic>> = isly.object<Generic>(
-		{
-			countryCode: CountryCode.Alpha2.type,
-			street: isly.string(),
-			zipCode: isly.string(),
-			city: isly.string(),
-			county: isly.string().optional(),
-			state: isly.string().optional(),
-		},
-		"isoly.Address.Generic"
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Generic> = zod.object({
+		countryCode: CountryCode.Alpha2.type,
+		street: zod.string(),
+		zipCode: zod.string(),
+		city: zod.string(),
+		county: zod.optional(zod.string()),
+		state: zod.optional(zod.string()),
+	})
+	export const is = (value: unknown): value is Generic => type.safeParse(value).success
 }

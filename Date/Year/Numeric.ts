@@ -1,14 +1,13 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import type { Year } from "./index.ts"
 
 export type Numeric = number
 export namespace Numeric {
-	export const type = isly.named(
-		"isoly.Date.Year.Numeric",
-		isly.number<Numeric>(value => value >= 0 && value <= 9999 && Number.isInteger(value))
+	export const type: zod.ZodMiniType<Numeric> = zod.custom<Numeric>(
+		value =>
+			typeof value == "number" && Number.isFinite(value) && value >= 0 && value <= 9999 && Number.isInteger(value)
 	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	export function parse(value: Year): Numeric
 	export function parse(value: string): Numeric | undefined
 	export function parse(value: string | Year): Numeric | undefined {

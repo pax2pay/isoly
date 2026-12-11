@@ -1,18 +1,14 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { Date } from "../Date/index.ts"
 
 export type Month = `${number}-${Date.Month}`
 
 export namespace Month {
-	export const type = isly.named(
-		"isoly.Month",
-		isly.string<Month>(value => {
-			const match = /^(\d{4})-(\d{2})$/.exec(value)
-			return !!match && Date.Year.is(match[1]) && Date.Month.is(match[2])
-		}, "YYYY-MM")
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Month> = zod.custom<Month>(value => {
+		const match = typeof value == "string" && /^(\d{4})-(\d{2})$/.exec(value)
+		return !!match && Date.Year.is(match[1]) && Date.Month.is(match[2])
+	})
+	export const is = (value: unknown): value is Month => type.safeParse(value).success
 
 	export function now(): Month {
 		return from(Date.now())

@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 
 export type Offset = (typeof Offset.values)[number]
 
@@ -45,10 +45,9 @@ export namespace Offset {
 		"+13:00",
 		"+14:00",
 	] as const
-	export const type = isly.string(values)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Offset> = zod.enum(values)
+	export const is = (value: unknown): value is Offset => type.safeParse(value).success
 	export function parse(value: Offset | string | undefined): Offset | undefined {
-		return type.get(value)
+		return is(value) ? value : undefined
 	}
 }

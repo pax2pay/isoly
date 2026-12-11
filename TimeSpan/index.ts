@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { DateSpan } from "../DateSpan/index.ts"
 
 export interface TimeSpan extends DateSpan {
@@ -9,17 +9,16 @@ export interface TimeSpan extends DateSpan {
 }
 
 export namespace TimeSpan {
-	export const type: ReturnType<typeof DateSpan.type.extend<TimeSpan>> = DateSpan.type.extend<TimeSpan>(
-		{
-			hours: isly.number().optional(),
-			minutes: isly.number().optional(),
-			seconds: isly.number().optional(),
-			milliseconds: isly.number().optional(),
-		},
-		"isoly.TimeSpan"
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<TimeSpan> = zod.object({
+		years: zod.optional(zod.number()),
+		months: zod.optional(zod.number()),
+		days: zod.optional(zod.number()),
+		hours: zod.optional(zod.number()),
+		minutes: zod.optional(zod.number()),
+		seconds: zod.optional(zod.number()),
+		milliseconds: zod.optional(zod.number()),
+	})
+	export const is = (value: unknown): value is TimeSpan => type.safeParse(value).success
 	export function toHours(value: TimeSpan, round?: Round): number {
 		const result =
 			(dateToMilliseconds(value) + (value.milliseconds ?? 0)) / (60 * 60 * 1000) +

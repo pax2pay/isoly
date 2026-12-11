@@ -3,8 +3,7 @@
 	"parser": "@typescript-eslint/parser",
 	"plugins": [
 		"@typescript-eslint",
-		"prettier",
-		"simple-import-sort"
+		"prettier"
 	],
 	"extends": [
 		"eslint:recommended",
@@ -22,6 +21,17 @@
 			{
 				"selector": ":matches(ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration)[source.value=/^\\./]:not([source.value=/\\.ts$/])",
 				"message": "Relative imports must name the .ts file, for example \"./Precision.ts\" or \"./Address/index.ts\"."
+			}
+		],
+		"no-restricted-imports": [
+			"error",
+			{
+				"paths": [
+					{
+						"name": "zod",
+						"message": "Import from \"zod/mini\". Classic zod adds about 450 KB to a worker."
+					}
+				]
 			}
 		],
 		"prettier/prettier": [
@@ -53,36 +63,17 @@
 		],
 		"@typescript-eslint/explicit-module-boundary-types": "off",
 		"no-case-declarations": "off",
-		"no-inner-declarations": "off",
-		"sort-imports": "off",
-		"simple-import-sort/imports": [
-			"error",
-			{
-				"groups": [
-					[
-						"@stencil/core",
-						"cryptly",
-						"flagly",
-						"gracely",
-						"isoly",
-						"paramly",
-						"selectively",
-						"langly",
-						"tidily",
-						"uply",
-						"authly",
-						"persistly",
-						"servly",
-						"servly-azure",
-						"smoothly",
-						"^\\u0000",
-						"^@?\\w",
-						"^",
-						"^\\."
-					]
-				]
-			}
-		]
+		"no-inner-declarations": "off"
 	},
+	"overrides": [
+		{
+			"files": [
+				"*.spec.ts"
+			],
+			"rules": {
+				"no-restricted-imports": "off"
+			}
+		}
+	],
 	"settings": {}
 }

@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { Offset as TimeZoneOffset } from "./Offset.ts"
 
 export type TimeZone = (typeof TimeZone.values)[number]
@@ -477,7 +477,6 @@ export namespace TimeZone {
 		"UTC",
 		"WET",
 	] as const
-	export const type = isly.named("isoly.TimeZone", isly.string(values))
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<TimeZone> = zod.enum(values)
+	export const is = (value: unknown): value is TimeZone => type.safeParse(value).success
 }

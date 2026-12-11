@@ -2,9 +2,6 @@ import { defineConfig } from "vitest/config"
 
 export default defineConfig({
 	test: {
-		typecheck: {
-			tsconfig: "./tsconfig.json",
-		},
 		coverage: {
 			reporter: ["text", "json", "html"],
 			enabled: true,
@@ -22,10 +19,5 @@ export default defineConfig({
 		isolate: false,
 		exclude: ["node_modules", "dist"],
 		pool: "threads",
-		server: {
-			deps: {
-				inline: ["isly"],
-			},
-		},
 	},
 })

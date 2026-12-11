@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import { Code as CurrencyCode } from "./Code.ts"
 
 export type Currency = (typeof Currency.values)[number]
@@ -185,9 +185,8 @@ export namespace Currency {
 		"ZMW",
 		"ZWL",
 	] as const
-	export const type = isly.named("isoly.Currency", isly.string<Currency>(values))
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Currency> = zod.enum(values)
+	export const is = (value: unknown): value is Currency => type.safeParse(value).success
 	export type Code = CurrencyCode
 	export const Code = CurrencyCode
 	export function round(value: number, currency: Currency): number {

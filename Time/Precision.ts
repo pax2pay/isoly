@@ -1,11 +1,10 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 
 export type Precision = (typeof Precision.values)[number]
 export namespace Precision {
 	export const values = ["hours", "minutes", "seconds", "milliseconds"] as const
-	export const type = isly.string<Precision>(Precision.values)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Precision> = zod.enum(Precision.values)
+	export const is = (value: unknown): value is Precision => type.safeParse(value).success
 	export const factor = {
 		hours: 3600000,
 		minutes: 60000,

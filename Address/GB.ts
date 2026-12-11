@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 
 export type GB = {
 	countryCode: "GB"
@@ -9,16 +9,12 @@ export type GB = {
 }
 
 export namespace GB {
-	export const type: ReturnType<typeof isly.object<GB>> = isly.object<GB>(
-		{
-			countryCode: isly.string<"GB">("GB"),
-			street: isly.string(),
-			building: isly.string(),
-			zipCode: isly.string(),
-			city: isly.string(),
-		},
-		"isoly.Address.GB"
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<GB> = zod.object({
+		countryCode: zod.literal("GB"),
+		street: zod.string(),
+		building: zod.string(),
+		zipCode: zod.string(),
+		city: zod.string(),
+	})
+	export const is = (value: unknown): value is GB => type.safeParse(value).success
 }

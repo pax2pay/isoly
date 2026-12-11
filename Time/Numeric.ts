@@ -1,18 +1,17 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 import type { Time } from "./index.ts"
 import { Precision } from "./Precision.ts"
 
 export type Numeric = Partial<Record<Precision, number>>
 
 export namespace Numeric {
-	export const type: ReturnType<typeof isly.object<Numeric>> = isly.object<Numeric>({
-		hours: isly.number().optional(),
-		minutes: isly.number().optional(),
-		seconds: isly.number().optional(),
-		milliseconds: isly.number().optional(),
+	export const type: zod.ZodMiniType<Numeric> = zod.object({
+		hours: zod.optional(zod.number()),
+		minutes: zod.optional(zod.number()),
+		seconds: zod.optional(zod.number()),
+		milliseconds: zod.optional(zod.number()),
 	})
-	export const is = type.is
-	export const flaw = type.flaw
+	export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	export function create(epoch: number, precision: Precision = "seconds"): Required<Numeric> {
 		const integerDivision = (dividend: number, divisor: number) => [Math.trunc(dividend / divisor), dividend % divisor]
 		const [s, milliseconds] = integerDivision(epoch * Precision.factor[precision], 1000)
