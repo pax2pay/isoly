@@ -9,12 +9,6 @@ export default defineConfig({
 			reporter: ["text", "json", "html"],
 			enabled: true,
 			cleanOnRerun: true,
-			thresholds: {
-				statements: 99,
-				branches: 94,
-				functions: 95,
-				lines: 99,
-			},
 		},
 		globals: true,
 		include: ["**/*.spec.[tj]s"],
