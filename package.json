@@ -1,15 +1,18 @@
 {
-	"name": "isoly",
+	"name": "@pax2pay/isoly",
 	"version": "3.0.7",
 	"description": "Datatypes and functions specified by ISO-standards.",
 	"author": "Utily Contributors",
 	"license": "MIT",
 	"private": false,
-	"repository": "https://github.com/utily/isoly",
-	"bugs": {
-		"url": "https://github.com/utily/isoly/issues"
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pax2pay/isoly.git"
 	},
-	"homepage": "https://github.com/utily",
+	"bugs": {
+		"url": "https://github.com/pax2pay/isoly/issues"
+	},
+	"homepage": "https://github.com/pax2pay/isoly",
 	"type": "module",
 	"module": "./dist/mjs/index.js",
 	"types": "./dist/types/index.d.ts",
