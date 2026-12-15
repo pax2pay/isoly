@@ -5,7 +5,7 @@ import { Precision } from "./Precision"
 export type Numeric = Partial<Record<Precision, number>>
 
 export namespace Numeric {
-	export const type = isly.object<Numeric>({
+	export const type: ReturnType<typeof isly.object<Numeric>> = isly.object<Numeric>({
 		hours: isly.number().optional(),
 		minutes: isly.number().optional(),
 		seconds: isly.number().optional(),

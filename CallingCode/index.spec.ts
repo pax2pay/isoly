@@ -1,4 +1,4 @@
-import { isoly } from "../index"
+import * as isoly from "../index"
 
 describe("CallingCode", () => {
 	it.each([

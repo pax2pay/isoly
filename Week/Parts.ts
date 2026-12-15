@@ -9,7 +9,10 @@ export interface Parts {
 }
 
 export namespace Parts {
-	export const type = isly.object<Parts>({ year: isly.number(), week: Number.Numeric.type }, "isoly.Week.Parts")
+	export const type: ReturnType<typeof isly.object<Parts>> = isly.object<Parts>(
+		{ year: isly.number(), week: Number.Numeric.type },
+		"isoly.Week.Parts"
+	)
 	export const is = type.is
 	export const flaw = type.flaw
 

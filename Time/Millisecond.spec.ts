@@ -1,4 +1,4 @@
-import { isoly } from "../index"
+import * as isoly from "../index"
 
 describe("isoly.Time.Millisecond", () => {
 	it.each([
