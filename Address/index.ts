@@ -1,7 +1,7 @@
-import { isly } from "isly"
-import { GB as AddressGB } from "./GB"
-import { Generic as AddressGeneric } from "./Generic"
-import { SE as AddressSE } from "./SE"
+import * as zod from "zod/mini"
+import { GB as AddressGB } from "./GB.ts"
+import { Generic as AddressGeneric } from "./Generic.ts"
+import { SE as AddressSE } from "./SE.ts"
 
 export type Address = AddressGeneric | AddressGB | AddressSE
 
@@ -9,5 +9,8 @@ export namespace Address {
 	export import Generic = AddressGeneric
 	export import GB = AddressGB
 	export import SE = AddressSE
-	export const type = isly.named("isoly.Address", isly.union<Address>(Generic.type, GB.type, SE.type))
+	// a zod.union would return the first member that matches, without the fields only the others declare
+	export const type: zod.ZodMiniType<Address> = zod.custom<Address>(
+		value => Generic.is(value) || GB.is(value) || SE.is(value)
+	)
 }

@@ -1,10 +1,10 @@
-import { isly } from "isly"
-import { DateSpan } from "../DateSpan"
-import { Locale } from "../Locale"
-import { Day as DateDay } from "./Day"
-import { Month as DateMonth } from "./Month"
-import { Numeric as DateNumeric } from "./Numeric"
-import { Year as DateYear } from "./Year"
+import * as zod from "zod/mini"
+import { DateSpan } from "../DateSpan/index.ts"
+import { Locale } from "../Locale/index.ts"
+import { Day as DateDay } from "./Day/index.ts"
+import { Month as DateMonth } from "./Month/index.ts"
+import { Numeric as DateNumeric } from "./Numeric.ts"
+import { Year as DateYear } from "./Year/index.ts"
 
 export type Date = string
 
@@ -14,21 +14,17 @@ export namespace Date {
 	export import Numeric = DateNumeric
 	export import Year = DateYear
 
-	export const type = isly.named(
-		"isoly.Date",
-		isly.string<Date>((value: string) => {
-			const splitted = /^\d{4}-\d{2}-\d{2}$/.test(value) && Date.split(value)
-			return (
-				splitted &&
-				Date.Year.type.is(splitted[0]) &&
-				Date.Month.type.is(splitted[1]) &&
-				Date.Day.type.is(splitted[2]) &&
-				Date.Month.length(splitted[1], splitted[0]) >= Date.Day.Numeric.parse(splitted[2])
-			)
-		}, "YYYY-MM-DD")
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Date> = zod.custom<Date>(value => {
+		const splitted = typeof value == "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && Date.split(value)
+		return (
+			splitted &&
+			Date.Year.is(splitted[0]) &&
+			Date.Month.is(splitted[1]) &&
+			Date.Day.is(splitted[2]) &&
+			Date.Month.length(splitted[1], splitted[0]) >= Date.Day.Numeric.parse(splitted[2])
+		)
+	})
+	export const is = (value: unknown): value is Date => type.safeParse(value).success
 
 	export function split(value: Date): [Year, Month, Day] {
 		return value.split("-", 3) as [Year, Month, Day]

@@ -1,4 +1,4 @@
-import { Transcoder } from "./Transcoder"
+import { Transcoder } from "./Transcoder.ts"
 
 export class Iso88591 extends Transcoder {
 	encode(data: string): Uint8Array {

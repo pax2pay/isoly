@@ -1,18 +1,14 @@
-import { isly } from "isly"
-import { Date } from "../Date"
-import { DateSpan } from "../DateSpan"
+import * as zod from "zod/mini"
+import { Date } from "../Date/index.ts"
+import { DateSpan } from "../DateSpan/index.ts"
 export interface DateRange {
 	start: Date
 	end: Date
 }
 
 export namespace DateRange {
-	export const type: ReturnType<typeof isly.object<DateRange>> = isly.object<DateRange>(
-		{ start: Date.type, end: Date.type },
-		"isoly.DateRange"
-	)
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<DateRange> = zod.object({ start: Date.type, end: Date.type })
+	export const is = (value: unknown): value is DateRange => type.safeParse(value).success
 	export function create(start: Date, end: Date): DateRange
 	export function create(date: Date, length: DateSpan): DateRange
 	export function create(start: Date, end: Date | DateSpan): DateRange {

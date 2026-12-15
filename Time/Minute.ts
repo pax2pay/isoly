@@ -1,4 +1,4 @@
-import { isly } from "isly"
+import * as zod from "zod/mini"
 
 export type Minute = (typeof Minute.values)[number]
 
@@ -65,9 +65,8 @@ export namespace Minute {
 		"58",
 		"59",
 	] as const
-	export const type = isly.named("isoly.Time.Minute", isly.string<Minute>(values))
-	export const is = type.is
-	export const flaw = type.flaw
+	export const type: zod.ZodMiniType<Minute> = zod.enum(values)
+	export const is = (value: unknown): value is Minute => type.safeParse(value).success
 	export type Numeric = (typeof Numeric.values)[number]
 	export namespace Numeric {
 		export const values = [
@@ -75,18 +74,19 @@ export namespace Minute {
 			31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58,
 			59,
 		] as const
-		export const type = isly.named("isoly.Time.Minute.Numeric", isly.number<Numeric>(values))
-		export const is = type.is
-		export const flaw = type.flaw
+		export const type: zod.ZodMiniType<Numeric> = zod.literal(values)
+		export const is = (value: unknown): value is Numeric => type.safeParse(value).success
 	}
 	export function parse(value: Minute): Minute.Numeric
 	export function parse(value: string): Minute.Numeric | undefined
 	export function parse(value: string): Minute.Numeric | undefined {
-		return Minute.is(value) ? Minute.Numeric.type.get(Number.parseInt(value)) : undefined
+		const result = Minute.is(value) ? Number.parseInt(value) : undefined
+		return Minute.Numeric.is(result) ? result : undefined
 	}
 	export function create(value: Minute.Numeric): Minute
 	export function create(value: number): Minute | undefined
 	export function create(value: number): string | undefined {
-		return Minute.type.get(value.toString().padStart(2, "0"))
+		const result = value.toString().padStart(2, "0")
+		return Minute.is(result) ? result : undefined
 	}
 }

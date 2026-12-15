@@ -1,4 +1,4 @@
-import * as isoly from "../index"
+import * as isoly from "../index.ts"
 describe("isoly.Language", () => {
 	it.each([
 		["en", true],

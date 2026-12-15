@@ -1,4 +1,4 @@
-import * as isoly from "../index"
+import * as isoly from "../index.ts"
 
 describe("Encoding", () => {
 	const sample = "\n\r\t\b 0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyzÅÄÖåäöÜüß"

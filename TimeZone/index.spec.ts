@@ -1,4 +1,4 @@
-import * as isoly from "../index"
+import * as isoly from "../index.ts"
 
 describe("TimeZone", () => {
 	it("Imports", () => {
@@ -8,5 +8,8 @@ describe("TimeZone", () => {
 	it.each(isoly.TimeZone.values)("is %s", timeZone => expect(isoly.TimeZone.is(timeZone)).toBe(true))
 	it.each(["GMT", "Europe/Göteborg", "+01:00", undefined, "timezone", "TZ", "Z", ""])("is not %s", timeZone =>
 		expect(isoly.TimeZone.is(timeZone)).toBe(false)
+	)
+	it.each(["+1", "+01", undefined])("Offset.parse(%s) == undefined", offset =>
+		expect(isoly.TimeZone.Offset.parse(offset)).toBeUndefined()
 	)
 })

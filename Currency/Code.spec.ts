@@ -1,4 +1,4 @@
-import * as isoly from "../index"
+import * as isoly from "../index.ts"
 
 describe("Currency.Code", () => {
 	it("undefined", () => expect(isoly.Currency.Code.is(undefined)).toBeFalsy())
